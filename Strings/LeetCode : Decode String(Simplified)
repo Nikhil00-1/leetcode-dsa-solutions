@@ -1,0 +1,32 @@
+class Solution {
+    public String decodeString(String s) {
+       
+       Stack<Integer> count=new Stack<>();
+       Stack<StringBuilder> strs=new Stack<>();
+       StringBuilder cur=new StringBuilder();
+       int num=0;
+
+       for(char ch: s.toCharArray()){
+
+            if(Character.isDigit(ch)){
+                num=num*10+(ch-'0');
+            }else if(ch=='['){
+                count.push(num);
+                strs.push(cur);
+                num=0;
+                cur=new StringBuilder();
+            }else if(ch==']'){
+                int rep=count.pop();
+                StringBuilder temp=cur;
+                cur=strs.pop();
+                while(rep>0){
+                    cur.append(temp);
+                    rep--;
+                }
+            }else{
+                cur.append(ch);
+            }
+       }
+        return cur.toString();
+    }
+}
