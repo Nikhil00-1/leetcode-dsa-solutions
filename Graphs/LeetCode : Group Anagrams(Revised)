@@ -1,0 +1,30 @@
+import java.util.*;
+class Solution {
+    
+    public List<List<String>> groupAnagrams(String[] strs) {
+        
+        HashMap<String, ArrayList<String>> map=new HashMap<>();
+
+        for(String s: strs){
+            char[] arr=s.toCharArray();
+            Arrays.sort(arr);
+            String temps=new String(arr);
+
+            if(map.containsKey(temps)){
+                map.get(temps).add(s);
+            }else{
+                ArrayList<String> arrL=new ArrayList<>();
+                arrL.add(s);
+                map.put(temps, arrL);
+            }
+        }
+
+        List<List<String>> ans=new ArrayList<>();
+
+        for(String s:map.keySet()){
+            ans.add(map.get(s));
+        }
+
+        return ans;
+    }
+}
