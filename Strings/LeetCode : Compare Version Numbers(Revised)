@@ -1,0 +1,58 @@
+class Solution {
+    public int compareVersion(String version1, String version2) {
+        
+        int i=0;
+        int j=0;
+
+        List<String> arr1=new ArrayList<>();
+        List<String> arr2=new ArrayList<>();
+
+        while(j<version1.length()){
+            
+            if(version1.charAt(j)=='.'){
+                String temp=version1.substring(i, j);
+                arr1.add(temp);
+                i=j+1;
+            }
+            j++;
+        }
+        arr1.add(version1.substring(i, j));
+
+        i=0;
+        j=0;
+        while(j<version2.length()){
+            if(version2.charAt(j)=='.'){
+                String temp=version2.substring(i, j);
+                arr2.add(temp);
+                i=j+1;
+            }
+            j++;
+        }
+        arr2.add(version2.substring(i, j));
+
+        if(arr1.size()>arr2.size()){
+            while(arr2.size()<arr1.size()){
+                arr2.add("0");
+            }
+        }else if(arr1.size()<arr2.size()){
+            while(arr1.size()<arr2.size()){
+                arr1.add("0");
+            }
+        }
+
+        System.out.println(arr1);
+        System.out.println(arr2);
+
+        for(int a=0;a<arr1.size();a++){
+            String str1=arr1.get(a);
+            String str2=arr2.get(a);
+            if(Integer.parseInt(str1)>Integer.parseInt(str2)){
+                return 1;
+            }else if(Integer.parseInt(str1)<Integer.parseInt(str2)){
+                return -1;
+            }
+        }
+
+        return 0;
+    }
+}
