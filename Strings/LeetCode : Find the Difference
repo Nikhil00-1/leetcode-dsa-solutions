@@ -1,23 +1,22 @@
 class Solution {
-    public char findTheDifference(String s, String t) {
-        
+    public boolean canConstruct(String ransomNote, String magazine) {
         int[] arr1=new int[26];
         int[] arr2=new int[26];
 
-        for(int i=0;i<s.length();i++){
-            arr1[s.charAt(i)-'a']++;
+        for(char ch: ransomNote.toCharArray()){
+            arr1[ch-'a']++;
         }
 
-        for(int i=0;i<t.length();i++){
-            arr2[t.charAt(i)-'a']++;
+        for(char ch: magazine.toCharArray()){
+            arr2[ch-'a']++;
         }
 
-        for(int i=0;i<arr1.length;i++){
-            if(arr1[i]<arr2[i]){
-                return (char) (97+i);
+        for(int i=0;i<26;i++){
+            if(arr1[i]>arr2[i]){
+                return false;
             }
         }
 
-        return ' ';
+        return true;
     }
 }
