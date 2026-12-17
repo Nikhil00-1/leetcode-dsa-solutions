@@ -1,0 +1,65 @@
+class Solution {
+    // static int max;
+    // static String ans;
+    // public static void help(String s){
+    //     int[] arr1=new int [26];
+    //     int[] arr2=new int [26];
+
+    //     for(char ch:s.toCharArray()){
+    //         if(Character.isUpperCase(ch)){
+    //             arr1[ch-'A']++;
+    //         }else{
+    //             arr2[ch-'a']++;
+    //         }
+    //     }
+        
+    //     for(int i=0;i<26;i++){
+    //         if((arr1[i]>0 && arr2[i]==0) ||(arr2[i]>0 && arr1[i]==0)){
+    //             return;
+    //         }
+    //     }
+        
+    //     if(s.length()>max){
+    //         max=s.length();
+    //         ans=s;
+    //     }
+    // }
+    public String longestNiceSubstring(String s) {
+        // max=0;
+        // ans="";
+        // int n=s.length();
+        // for(int i=0;i<n;i++){
+        //     for(int j=i;j<=n;j++){
+        //         String temp=s.substring(i,j);
+        //         help(temp);
+        //     }
+        // }
+
+        // return ans;
+
+        if(s.length()<2){
+            return "";
+        }
+        int n=s.length();
+        HashSet<Character> set=new HashSet<>();
+        char[] arr=s.toCharArray();
+
+        for(char ch:arr){
+            set.add(ch);
+        }
+
+        for(int i=0;i<n;i++){
+            if(set.contains(Character.toUpperCase(arr[i])) && set.contains(Character.toLowerCase(arr[i]))){
+                continue;
+            }
+
+            String left=longestNiceSubstring(s.substring(0, i));
+            String right=longestNiceSubstring(s.substring(i+1, n));
+
+            return left.length()>=right.length() ? left : right;
+        }
+
+        return s;
+
+    }
+}
