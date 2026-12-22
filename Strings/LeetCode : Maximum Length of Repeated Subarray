@@ -1,0 +1,40 @@
+class Solution {
+    static int[][] dp;
+    static int m;
+    public static int help(int i, int j, int[] nums1, int[] nums2){
+        if(i>=nums1.length || j>=nums2.length){
+            return 0;
+        }
+        
+        if(dp[i][j]!=-1){
+            return dp[i][j];
+        }
+
+        if(nums1[i]==nums2[j]){
+            dp[i][j]=1+help(i+1, j+1, nums1, nums2);
+            help(i+1, j, nums1, nums2);
+            help(i, j+1, nums1, nums2);
+            m=Math.max(m, dp[i][j]);
+            return dp[i][j];
+        }else{
+            help(i+1, j, nums1, nums2);
+            help(i, j+1, nums1, nums2);
+            dp[i][j]=0;
+            return dp[i][j];
+        }
+    }
+   
+    public int findLength(int[] nums1, int[] nums2) {
+        int n1=nums1.length;
+        int n2=nums2.length;
+        dp=new int[n1][n2];
+        m=Integer.MIN_VALUE;
+
+        for(int i=0;i<n1;i++){
+            Arrays.fill(dp[i], -1);
+        }
+
+        help(0, 0, nums1, nums2);
+        return m==Integer.MIN_VALUE ? 0: m;
+    }
+}
