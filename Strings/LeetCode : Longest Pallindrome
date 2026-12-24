@@ -1,0 +1,21 @@
+class Solution {
+    public int longestPalindrome(String s) {
+        
+        HashMap<Character, Integer> map=new HashMap<>();
+
+        for(char ch: s.toCharArray()){
+
+            if(map.containsKey(ch)){
+                map.put(ch, map.getOrDefault(ch, 0)+1);
+            }else{
+                map.put(ch, 1);
+            }
+        }
+        int ans=0;
+        for(char ch:map.keySet()){
+            ans+=map.get(ch)/2;
+        }
+
+        return (ans*2)+1 <= s.length() ? (ans*2)+1:(ans*2);
+    }
+}
