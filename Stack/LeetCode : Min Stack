@@ -1,0 +1,40 @@
+class MinStack {
+    LinkedList<Integer[]> st;
+    int min;
+    public MinStack() {
+        st=new LinkedList<>();
+    }
+    
+    public void push(int value) {
+        Integer[] arr=new Integer[2];
+        arr[0]=value;
+        if(!st.isEmpty()){
+            arr[1]=Math.min(value, st.getLast()[1]);
+        }else{
+            arr[1]=value;
+        }
+       
+        st.add(arr);
+    }
+    
+    public void pop() {
+        st.removeLast();
+    }
+    
+    public int top() {
+        return st.getLast()[0];
+    }
+    
+    public int getMin() {
+        return st.getLast()[1];
+    }
+}
+
+/**
+ * Your MinStack object will be instantiated and called as such:
+ * MinStack obj = new MinStack();
+ * obj.push(value);
+ * obj.pop();
+ * int param_3 = obj.top();
+ * int param_4 = obj.getMin();
+ */
